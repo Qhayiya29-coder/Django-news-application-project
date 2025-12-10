@@ -1,40 +1,18 @@
-"""
-Management command to create sample data for development and testing.
-
-Creates sample users, publishers, articles, and newsletters for testing purposes.
-"""
-
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from news.models import Publisher, Article, Newsletter
-from django.utils import timezone
-from datetime import timedelta
 
 User = get_user_model()
 
 
 class Command(BaseCommand):
-    """
-    Management command to create sample data.
-    
-    Creates:
-    - Sample users (readers, editors, journalists)
-    - Sample publishers
-    - Sample articles (approved and pending)
-    - Sample newsletters
-    """
-    
     help = 'Create sample data for development and testing'
 
     def handle(self, *args, **options):
-        """Execute the command to create sample data."""
-        
         self.stdout.write('Creating sample data...')
         
-        # Create sample users
         self.stdout.write('Creating users...')
         
-        # Create readers
         reader1, _ = User.objects.get_or_create(
             username='reader1',
             defaults={
@@ -61,7 +39,6 @@ class Command(BaseCommand):
             reader2.set_password('reader123')
             reader2.save()
         
-        # Create editors
         editor1, _ = User.objects.get_or_create(
             username='editor1',
             defaults={
@@ -88,7 +65,6 @@ class Command(BaseCommand):
             editor2.set_password('editor123')
             editor2.save()
         
-        # Create journalists
         journalist1, _ = User.objects.get_or_create(
             username='journalist1',
             defaults={
@@ -117,7 +93,6 @@ class Command(BaseCommand):
         
         self.stdout.write(self.style.SUCCESS(f'Created users: {User.objects.count()}'))
         
-        # Create publishers
         self.stdout.write('Creating publishers...')
         
         publisher1, _ = Publisher.objects.get_or_create(
@@ -140,7 +115,6 @@ class Command(BaseCommand):
         
         self.stdout.write(self.style.SUCCESS(f'Created publishers: {Publisher.objects.count()}'))
         
-        # Create articles
         self.stdout.write('Creating articles...')
         
         article1, _ = Article.objects.get_or_create(
@@ -187,7 +161,6 @@ class Command(BaseCommand):
         
         self.stdout.write(self.style.SUCCESS(f'Created articles: {Article.objects.count()}'))
         
-        # Create newsletters
         self.stdout.write('Creating newsletters...')
         
         newsletter1, _ = Newsletter.objects.get_or_create(
@@ -210,7 +183,6 @@ class Command(BaseCommand):
         
         self.stdout.write(self.style.SUCCESS(f'Created newsletters: {Newsletter.objects.count()}'))
         
-        # Set up subscriptions
         self.stdout.write('Setting up subscriptions...')
         reader1.publisher_subscriptions.add(publisher1)
         reader1.journalist_subscriptions.add(journalist1)
@@ -222,5 +194,3 @@ class Command(BaseCommand):
         self.stdout.write('  Readers: reader1/reader123, reader2/reader123')
         self.stdout.write('  Editors: editor1/editor123, editor2/editor123')
         self.stdout.write('  Journalists: journalist1/journalist123, journalist2/journalist123')
-
-
